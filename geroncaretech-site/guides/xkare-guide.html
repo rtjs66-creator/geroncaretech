@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XKare 앱 사용자 안내서 | 제론케어텍</title>
+<meta name="description" content="XKare 모바일 앱 사용자 안내서. 계정 만들기, 기기 연결, 일간·주간 페이지 읽는 법, 가족 구성원 초대와 소유권 이전까지 안내합니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  :root {
+    --gc-primary: #1C3049;
+    --gc-secondary: #0E6E63;
+    --gc-ink: #241F1A;
+    --gc-ink-soft: #6C655C;
+    --gc-ink-faint: #968E82;
+    --gc-border: #E9E1D2;
+    --gc-border-strong: #DDD2BE;
+    --gc-cream: #FAF6ED;
+    --gc-white: #FEFCF9;
+    --gc-orange: #ED6C01;
+    --gc-tint-1: color-mix(in srgb, var(--gc-primary) 5%, white);
+    --gc-tint-2: color-mix(in srgb, var(--gc-secondary) 10%, white);
+  }
+  html { background: var(--gc-white); }
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    color: var(--gc-ink);
+    line-height: 1.7;
+    background: var(--gc-white);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gc-secondary); text-decoration: none; }
+  a:hover { filter: brightness(0.82); }
+  .gc-heading { font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.015em; }
+  .gc-container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  .g-topbar { position: sticky; top: 0; z-index: 50; background: rgba(254,252,249,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--gc-border); }
+  .g-topbar-inner { max-width: 860px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .g-logo { display: flex; align-items: center; gap: 8px; }
+  .g-logo-text { font-weight: 800; font-size: 22px; color: var(--gc-orange); }
+  .g-back { font-size: 14.5px; font-weight: 700; color: var(--gc-ink-soft); display: inline-flex; align-items: center; gap: 5px; }
+  .g-back:hover { color: var(--gc-secondary); }
+
+  /* hero */
+  .g-hero { padding: 48px 0 36px; border-bottom: 1px solid var(--gc-border); }
+  .g-eyebrow { font-size: 14px; font-weight: 700; color: var(--gc-secondary); letter-spacing: 0.04em; margin-bottom: 10px; }
+  .g-h1 { font-size: 32px; font-weight: 800; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .g-sub { font-size: 16.5px; color: var(--gc-ink-soft); margin: 0 0 20px; max-width: 640px; }
+  .g-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .g-badge { font-size: 13px; font-weight: 700; color: var(--gc-ink-soft); background: var(--gc-cream); border: 1px solid var(--gc-border); border-radius: 999px; padding: 6px 13px; }
+  .g-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .g-btn-primary { background: var(--gc-secondary); color: #fff; border: none; border-radius: 9px; padding: 12px 20px; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: filter .15s ease; }
+  .g-btn-primary:hover { filter: brightness(1.12); color:#fff; }
+  .g-btn-secondary { background: #fff; color: var(--gc-ink); border: 1.5px solid var(--gc-border-strong); border-radius: 9px; padding: 12px 20px; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+  .g-btn-secondary:hover { border-color: var(--gc-secondary); color: var(--gc-secondary); }
+
+  /* toc */
+  .g-toc { background: var(--gc-cream); border: 1px solid var(--gc-border); border-radius: 14px; padding: 20px 22px; margin: 32px 0 44px; }
+  .g-toc-title { font-size: 13px; font-weight: 800; color: var(--gc-ink-faint); letter-spacing: 0.06em; margin-bottom: 12px; }
+  .g-toc-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .g-toc-list a { color: var(--gc-ink); font-size: 15px; font-weight: 600; display: flex; gap: 8px; }
+  .g-toc-list a:hover { color: var(--gc-secondary); }
+  .g-toc-num { color: var(--gc-ink-faint); font-weight: 700; }
+
+  /* chapters */
+  .g-chapter { padding: 40px 0; border-bottom: 1px solid var(--gc-border); scroll-margin-top: 84px; }
+  .g-chapter:last-of-type { border-bottom: none; }
+  .g-chapter-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .g-chapter-num { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--gc-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+  .g-chapter-title { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .g-chapter p { font-size: 16px; color: var(--gc-ink-soft); margin: 0 0 14px; }
+  .g-chapter h4 { font-size: 16.5px; font-weight: 700; color: var(--gc-ink); margin: 22px 0 8px; }
+
+  /* step list */
+  .g-steps { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .g-steps li { display: flex; gap: 14px; }
+  .g-step-dot { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--gc-tint-2); color: var(--gc-secondary); font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .g-step-body b { display: block; font-size: 16px; font-weight: 700; color: var(--gc-ink); margin-bottom: 2px; }
+  .g-step-body span { font-size: 15px; color: var(--gc-ink-soft); }
+
+  /* callouts */
+  .g-callout { border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15px; line-height: 1.7; }
+  .g-callout b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 5px; }
+  .g-callout.info { background: var(--gc-tint-1); border-left: 4px solid var(--gc-primary); color: var(--gc-ink); }
+  .g-callout.info b { color: var(--gc-primary); }
+  .g-callout.tip { background: var(--gc-tint-2); border-left: 4px solid var(--gc-secondary); color: var(--gc-ink); }
+  .g-callout.tip b { color: var(--gc-secondary); }
+  .g-callout.warn { background: #FFF6EC; border-left: 4px solid var(--gc-orange); color: var(--gc-ink); }
+  .g-callout.warn b { color: var(--gc-orange); }
+
+  /* table */
+  .g-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14.5px; }
+  .g-table th { text-align: left; background: var(--gc-cream); color: var(--gc-ink-faint); font-weight: 700; font-size: 12.5px; letter-spacing: 0.03em; padding: 10px 12px; border-bottom: 1.5px solid var(--gc-border-strong); }
+  .g-table td { padding: 11px 12px; border-bottom: 1px solid var(--gc-border); color: var(--gc-ink-soft); vertical-align: top; }
+  .g-table td:first-child, .g-table th:first-child { color: var(--gc-ink); font-weight: 700; white-space: nowrap; }
+  .g-table-wrap { overflow-x: auto; }
+
+  /* case cards */
+  .g-case { border: 1.5px solid var(--gc-border-strong); border-radius: 14px; padding: 20px 22px; margin: 16px 0; }
+  .g-case-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .g-case-num { width: 26px; height: 26px; border-radius: 50%; background: var(--gc-ink); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .g-case-title { font-size: 17px; font-weight: 800; margin: 0; }
+  .g-case-tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px 36px; }
+  .g-case-tag { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--gc-cream); color: var(--gc-ink-soft); border: 1px solid var(--gc-border); }
+  .g-case-tag.warn { background: #FFF1E0; color: #B4550A; border-color: #F3D6AE; }
+  .g-case-body { margin-left: 36px; display: grid; gap: 8px; font-size: 14.5px; }
+  .g-case-body div b { color: var(--gc-ink); font-weight: 700; margin-right: 6px; }
+  .g-case-body div span { color: var(--gc-ink-soft); }
+
+  /* summary grid */
+  .g-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 16px 0; }
+  .g-summary-card { background: var(--gc-cream); border-radius: 14px; padding: 18px 20px; }
+  .g-summary-card h5 { font-size: 14.5px; font-weight: 800; margin: 0 0 10px; }
+  .g-summary-card ol, .g-summary-card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--gc-ink-soft); display: flex; flex-direction: column; gap: 6px; }
+
+  .g-footer { background: var(--gc-primary); color: rgba(255,255,255,0.8); padding: 44px 0; margin-top: 40px; }
+  .g-footer-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+  .g-footer b { color: #fff; font-size: 16px; }
+  .g-footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .g-footer-links a { color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 600; }
+  .g-footer-links a:hover { color: #fff; }
+
+  @media (max-width: 640px) {
+    .g-h1 { font-size: 26px; }
+    .g-toc-list { grid-template-columns: 1fr; }
+    .g-summary-grid { grid-template-columns: 1fr; }
+    .g-case-body { margin-left: 0; }
+    .g-case-tags { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="g-topbar">
+    <div class="g-topbar-inner">
+      <div class="g-logo">
+        <span class="g-logo-text gc-heading">제론케어텍</span>
+      </div>
+      <a class="g-back" href="../index.html">&larr; 홈으로</a>
+    </div>
+  </div>
+
+  <div class="gc-container">
+    <div class="g-hero">
+      <div class="g-eyebrow">GUIDE · 02 · 기기 사용자 · 가족용</div>
+      <h1 class="g-h1 gc-heading">XKare 앱 사용자 안내서</h1>
+      <p class="g-sub">계정을 만들고 센서를 연결한 뒤, 일간과 주간 페이지를 읽는 방법을 설명합니다. 가족을 멤버로 초대해 함께 보는 절차와 소유권 이전까지 안내합니다.</p>
+      <div class="g-badges"><span class="g-badge">XKare v3.3.0</span><span class="g-badge">iOS · Android</span><span class="g-badge">4개 언어 지원</span></div>
+      <div class="g-actions">
+        <a href="../index.html#contact" class="g-btn-primary">문의하기</a>
+      </div>
+      <div class="g-callout warn"><b>먼저 알아 두실 것</b>XKare 계정과 Insights 대시보드 계정은 서로 별개입니다. 두 시스템은 따로 운영되며 계정이 공유되지 않으므로, 시설에서 두 가지를 함께 쓰는 경우에도 각각 가입하고 각각 로그인해야 합니다.</div>
+    </div>
+
+    <div class="g-toc">
+      <div class="g-toc-title">이 문서에서 바로 가기</div>
+      <ul class="g-toc-list">
+        <li><a href="#ch1"><span class="g-toc-num">01</span>시작하기 전에</a></li>
+        <li><a href="#ch2"><span class="g-toc-num">02</span>계정 만들기</a></li>
+        <li><a href="#ch3"><span class="g-toc-num">03</span>기기 설정</a></li>
+        <li><a href="#ch4"><span class="g-toc-num">04</span>일간 페이지</a></li>
+        <li><a href="#ch5"><span class="g-toc-num">05</span>주간 페이지</a></li>
+        <li><a href="#ch6"><span class="g-toc-num">06</span>가족과 함께 보기</a></li>
+      </ul>
+    </div>
+
+    <section class="g-chapter" id="ch1">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">01</div>
+        <h2 class="g-chapter-title gc-heading">시작하기 전에</h2>
+      </div>
+
+      <h4>앱 내려받기</h4>
+      <p>XKare는 Google Play 스토어와 Apple App Store에서 내려받을 수 있습니다. 스토어에서 <b>XKare</b>로 검색하십시오.</p>
+      <h4>지원 언어</h4>
+      <p>앱은 영어, 한국어, 일본어, 중국어 번체를 지원합니다. 언어는 설정의 언어에서 바꿉니다.</p>
+      <h4>화면 아래 네 개의 탭</h4>
+      <p>앱의 모든 화면은 아래쪽 네 개의 탭에서 출발합니다. <b>인사이트</b>는 일간과 주간 보고서, <b>내 기기</b>는 기기 연결과 가족 공유, <b>라이브러리</b>는 도움말 문서, <b>설정</b>은 계정과 언어입니다.</p>
+      <div class="g-callout tip"><b>참고</b>이 안내서의 화면 사진은 한국어 인터페이스로 찍었습니다.</div>
+
+    </section>
+    <section class="g-chapter" id="ch2">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">02</div>
+        <h2 class="g-chapter-title gc-heading">계정 만들기</h2>
+      </div>
+
+      <p>계정을 만드는 방법은 세 가지입니다. Google이나 Apple로 시작하면 이메일과 비밀번호를 따로 등록할 필요가 없습니다.</p>
+      <h4>Google 또는 Apple로 계속하기</h4>
+      <p>로그인 화면에서 <b>Google로 계속하기</b> 또는 <b>Apple로 계속하기</b>를 누르고, 휴대폰에 나타나는 안내를 따르십시오.</p>
+      <h4>이메일과 비밀번호로 가입</h4>
+      <ol class="g-steps">
+        <li><span class="g-step-dot">1</span><div class="g-step-body"><span>로그인 화면에서 <b>아직 계정이 없으신가요? 회원가입</b>을 누릅니다.</span></div></li>
+        <li><span class="g-step-dot">2</span><div class="g-step-body"><span>이메일을 입력하고 비밀번호를 설정합니다.</span></div></li>
+        <li><span class="g-step-dot">3</span><div class="g-step-body"><span>계정 활성화 메일이 도착하면 메일을 열고 링크를 누릅니다.</span></div></li>
+        <li><span class="g-step-dot">4</span><div class="g-step-body"><span>이것으로 계정이 만들어지고 활성화됩니다.</span></div></li>
+      </ol>
+
+    </section>
+    <section class="g-chapter" id="ch3">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">03</div>
+        <h2 class="g-chapter-title gc-heading">기기 설정</h2>
+      </div>
+
+      <p>XK 기기를 계정에 연결해야 데이터가 들어오기 시작합니다. 센서가 벽에 설치되어 있고 전원이 켜져 있는 상태에서 진행하십시오. 설정은 다섯 단계입니다.</p>
+
+      <h4>1단계 · 기기 설정 시작</h4>
+      <p><b>기기 연결</b>을 눌러 시작합니다. 코드 위치를 찾기 어려우면 기기 유형을 선택해 위치를 확인할 수 있습니다. 이 선택은 필수가 아닙니다. 준비가 되면 <b>스캔 시작</b>을 누릅니다.</p>
+      <div class="g-callout tip"><b>참고</b>기기 ID 또는 일련번호만 입력하면 앱이 기기 유형을 자동으로 인식합니다.</div>
+
+      <h4>2단계 · 기기 스캔</h4>
+      <p>바코드를 카메라로 비추거나, <b>코드 직접 입력</b>을 눌러 12자리 기기 ID를 입력합니다. 입력을 마치면 <b>확인</b>을 누르고, 기기가 감지되면 <b>기기 연결</b>을 누릅니다.</p>
+      <div class="g-callout warn"><b>주의</b>직접 입력할 때는 기기 ID나 일련번호를 한 글자도 틀리지 않게 입력하십시오. 숫자 0과 문자 O를 특히 주의하십시오.</div>
+
+      <h4>3단계 · 기기 구성</h4>
+      <p>기기 이름을 지정합니다. 이 이름이 앱의 인사이트 페이지 맨 위에 표시되므로, 모니터링할 사람의 이름이나 방 이름처럼 알아보기 쉬운 것을 쓰십시오. 그다음 기기를 Wi-Fi에 연결합니다.</p>
+      <div class="g-callout tip"><b>참고</b>지금 하기 어렵다면 <b>건너뛰기</b>를 눌러 넘어가고 나중에 설정 화면에서 언제든지 연결할 수 있습니다. 연결 과정에서 휴대폰의 블루투스와 위치 서비스가 켜져 있어야 하며, 앱에 위치 권한이 있어야 합니다. 자세한 연결 방법은 Wi-Fi 연결 화면의 <b>도움이 필요하신가요? 사용 가이드 보기</b>에 있습니다. 여기에서 Wi-Fi를 설정하면 그것으로 끝입니다. 설치 기사의 통신 설정에 있는 Device Portal 절차는 XKare 앱을 쓰지 않는 경우를 위한 것이므로 따로 밟을 필요가 없습니다.</div>
+
+      <h4>4단계 · 시간대 설정</h4>
+      <p>XK 기기를 사용할 지역의 시간대를 선택합니다. XKare는 이 시간대를 기준으로 일일 모니터링 기간을 정하고 알림 시간을 맞추므로, 기기를 설치하고 사용하는 장소와 일치하는 시간대를 고르십시오.</p>
+
+      <h4>5단계 · 설정 완료</h4>
+      <p>사용 환경을 입력합니다. 침대를 다른 사람과 함께 쓰는지, 반려동물과 함께 사는지 묻습니다. 레이더가 사람 외의 움직임을 구분하는 데 쓰이는 정보이므로 실제와 맞게 답하십시오. 연결에 성공하면 확인 화면이 표시됩니다.</p>
+      <div class="g-callout warn"><b>문제 해결</b>오류가 발생하면 다시 시도하십시오. 문제가 계속되면 support@xk.inc로 문의하십시오.</div>
+
+    </section>
+    <section class="g-chapter" id="ch4">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">04</div>
+        <h2 class="g-chapter-title gc-heading">일간 페이지</h2>
+      </div>
+
+      <p>일간 페이지는 XK 기기가 수집한 하루치 수면과 건강 정보를 요약합니다. 수면의 질, 수면 시간, 수면 방해, 건강 지표, 수면 차트를 한 화면에서 볼 수 있습니다.</p>
+
+      <h4>보고 기간</h4>
+      <p>일간 페이지는 일반적으로 전날 오전 8시부터 당일 오전 8시까지의 데이터를 표시합니다. 선택한 기간은 화면 위쪽에 표시되며, 화살표 버튼이나 달력으로 다른 날짜로 이동할 수 있습니다.</p>
+
+      <h4>색상 표시</h4>
+      <p>각 지표는 값 뒤의 빛나는 배경색으로 상태를 표시합니다. 숫자를 하나하나 해석하지 않고 색만 훑어도 오늘 살펴볼 항목이 무엇인지 알 수 있습니다.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>색</th><th>의미</th></tr>
+        <tr><td>주황색</td><td>즉각적인 주의가 필요한 지표입니다.</td></tr>
+        <tr><td>노란색</td><td>즉각적인 주의는 필요하지 않지만 건강과 웰빙을 위해 개선할 수 있는 지표입니다.</td></tr>
+        <tr><td>초록색</td><td>정상 범위이며 웰빙에 긍정적으로 기여하는 지표입니다.</td></tr>
+      </table></div>
+
+      <h4>화면 구성</h4>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>구성</th><th>내용</th></tr>
+        <tr><td>1 · 센서 정보</td><td>기기 이름, 설치 상태, 연결 상태</td></tr>
+        <tr><td>2 · 보기 선택</td><td>일간 보기와 주간 보기 사이 전환</td></tr>
+        <tr><td>3 · 날짜 선택</td><td>보고 기간 표시, 눌러서 달력 열기</td></tr>
+        <tr><td>4 · 수면 점수</td><td>수면 회복도, AI 인사이트, 실시간 보기, 수면 차트</td></tr>
+        <tr><td>5 · 수면 시간</td><td>보고 기간의 총 수면 시간과 상태(부족·최적·충분)</td></tr>
+        <tr><td>6 · 수면 방해</td><td>수면 중 움직임의 빈도와 지속 시간</td></tr>
+        <tr><td>7 · 일일 건강 지표</td><td>안정 시 심박수와 호흡수</td></tr>
+      </table></div>
+
+      <h4>1 · 센서 정보</h4>
+      <p><b>기기 이름</b> — 표시 중인 데이터가 어느 센서의 것인지 나타냅니다.<br>
+      <b>설치 상태</b> — 관찰 대상자를 정확히 감지할 수 있도록 레이더가 적절히 설치되어 있는지 표시합니다. 이 기능은 개발 중이며 다음 버전에서 제공될 예정입니다.<br>
+      <b>연결 상태</b> — 온라인은 전원이 켜져 있고 인터넷에 연결되어 있다는 뜻입니다. 오프라인은 전원이 꺼져 있거나, 전원은 켜져 있지만 인터넷에 연결되지 않은 상태입니다.</p>
+
+      <h4>3 · 날짜 선택</h4>
+      <p>보고 기간을 표시합니다. 일간 보고서의 데이터는 이 기간에 측정된 것입니다. 화살표로 다른 날짜로 이동할 수 있습니다. 날짜나 달력 아이콘을 누르면 달력이 열립니다. 달력에서는 날짜 아래에 그달 전체의 수면 점수가 함께 표시되며, 아래쪽 드롭다운에서 수면 시간 등 다른 지표를 고르면 그 지표의 일간 값을 볼 수 있습니다.</p>
+
+      <h4>4 · 수면 점수</h4>
+      <p><b>수면 점수</b> — 수면이 얼마나 편안했는지를 0에서 100까지로 나타냅니다. 수면을 통해 얼마나 회복되었는지 보여줍니다.<br>
+      <b>AI 인사이트</b> — AI가 일간 보고서를 요약합니다. 각 지표를 일일이 확인하지 않아도 주의가 필요한 항목을 파악할 수 있습니다.<br>
+      <b>실시간 보기</b> — 센서에서 들어오는 수면 데이터를 실시간으로 보여 주는 차트입니다. 센서 또는 관찰 대상자의 현재 상태를 확인할 수 있습니다. 화면 오른쪽의 세로 점선이 현재 시각을 나타냅니다.<br>
+      <b>수면 차트</b> — 하루 동안의 수면 강도와 수면 구간, 수면 방해 이벤트, 호흡수 측정값을 표시합니다.</p>
+      <div class="g-callout info"><b>알아두세요</b>실시간 보기는 수면 차트와 같은 원리로 실시간 데이터를 표시합니다. 따라서 수면 차트를 먼저 이해해 두는 편이 좋습니다.</div>
+
+      <p>수면 차트는 오른쪽 위에서 5분과 30분 두 가지 시간 해상도를 고를 수 있습니다. <b>5분</b>에서는 각 점이 5분간의 수면 데이터를, <b>30분</b>에서는 각 점이 30분간의 수면 데이터를 나타냅니다.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>표시</th><th>의미</th></tr>
+        <tr><td>재실</td><td>센서의 모니터링 영역 안에 사람이 있습니다.</td></tr>
+        <tr><td>부재</td><td>센서의 모니터링 영역 안에 사람이 없습니다.</td></tr>
+        <tr><td>센서 오프라인</td><td>센서 전원이 꺼져 있거나, 전원은 켜져 있지만 인터넷에 연결되지 않은 상태입니다.</td></tr>
+        <tr><td>수면 강도</td><td>수면의 깊이를 나타냅니다. 점이 수면 표시와 가까울수록 더 깊은 수면입니다.</td></tr>
+        <tr><td>수면 중</td><td>초록색 점입니다. 점 하나가 한 구간(5분 또는 30분)을 나타내며, 점이 길수록 그 구간에서 잠든 시간이 깁니다.</td></tr>
+        <tr><td>수면 방해</td><td>노란색 점입니다. 튀어 오를수록 수면 중 움직임의 빈도가 높습니다.</td></tr>
+        <tr><td>호흡수</td><td>파란색 점입니다. 휴식 또는 수면 중에 표시되며, 평소보다 높거나 낮은 값은 강조됩니다. 단위는 분당 호흡 횟수(RPM)입니다.</td></tr>
+      </table></div>
+
+      <h4>5 · 수면 시간</h4>
+      <p>보고 기간 동안의 수면 시간입니다. 값 오른쪽에 부족, 최적, 충분 가운데 하나가 표시됩니다. 값 아래의 수면 타임라인에서 각 막대는 해당 시간에 수면이 감지되었음을 나타내며, 막대의 밝기는 수면의 깊이를 나타냅니다.</p>
+
+      <h4>6 · 수면 방해</h4>
+      <p>수면 중 감지된 움직임입니다. 두 가지 정보가 함께 표시됩니다. 빈도는 보고 기간 동안 수면 중 움직인 횟수이며 낮음, 보통, 높음으로 표시됩니다. 지속 시간은 수면 중 움직인 총 시간입니다. 아래의 막대 차트에서 막대는 수면 방해가 발생했음을 나타내며, 막대의 밝기는 5분 동안 발생한 횟수를 나타냅니다.</p>
+
+      <h4>7 · 일일 건강 지표</h4>
+      <p>표시되는 건강 지표는 심박수와 호흡수입니다. XK 센서는 사용자가 자거나 쉬고 있을 때만 이 지표를 측정합니다. 심박수는 보고 기간에 기록된 심박수의 평균값이며 분당 심박수(BPM)로, 호흡수는 같은 기간 호흡수의 평균값이며 분당 호흡 횟수(RPM)로 표시됩니다. 값 아래에는 낮음, 평소 수준, 높음 영역으로 나뉜 막대에 세로 표시선이 있으며, 표시선의 위치는 심박수 또는 호흡수가 평소와 비슷한지, 평소보다 높은지 또는 낮은지를 나타냅니다.</p>
+
+    </section>
+    <section class="g-chapter" id="ch5">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">05</div>
+        <h2 class="g-chapter-title gc-heading">주간 페이지</h2>
+      </div>
+
+      <p>주간 페이지는 선택한 주의 수면 및 건강 추세를 요약합니다. 매일의 값을 나란히 놓고 이번 주와 지난주를 비교하므로, 하루만 나빴던 것인지 며칠째 이어지고 있는 것인지 구별할 수 있습니다. 각 주간 보고서는 일요일 오전 8시부터 토요일 오전 8시까지 수집된 데이터를 포함합니다.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>구성</th><th>내용</th></tr>
+        <tr><td>수면 점수</td><td>한 주 동안의 일별 수면 점수를 표시합니다. 이번 주 평균과, 그 평균이 지난주보다 높은지 낮은지 같은지도 함께 표시합니다.</td></tr>
+        <tr><td>수면 시간</td><td>일별 수면 시간을 막대 차트로 표시합니다. 초록색 영역은 적정 수면 시간을 나타냅니다. 이번 주 평균과 지난주 대비 변화도 함께 표시합니다.</td></tr>
+        <tr><td>수면 방해</td><td>한 주의 수면 방해를 요약합니다. 막대 색상은 빈도를, 높이는 총 지속 시간을 나타냅니다. 이번 주 평균과 지난주 대비 변화도 함께 표시합니다.</td></tr>
+        <tr><td>일일 건강 지표</td><td>한 주 동안의 심박수와 호흡수를 요약합니다. 평소보다 높거나 낮은 값은 범례에 따라 다른 색으로 강조됩니다. 이번 주 평균과 지난주 대비 변화도 함께 표시합니다.</td></tr>
+      </table></div>
+
+    </section>
+    <section class="g-chapter" id="ch6">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">06</div>
+        <h2 class="g-chapter-title gc-heading">가족과 함께 보기</h2>
+      </div>
+
+      <p>기기가 연결되면 소중한 사람들을 초대하여 건강 상태를 함께 확인할 수 있습니다. 공유하기 전에 XKare의 두 가지 역할을 이해해 두십시오.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>역할</th><th>할 수 있는 일</th></tr>
+        <tr><td>소유자</td><td>본인 계정이 기기를 연결한 사람입니다. 기기를 관리하고 설정을 변경하며, 가족 구성원을 초대하여 이 기기의 건강 데이터를 공유할 수 있습니다.</td></tr>
+        <tr><td>멤버</td><td>소유자의 초대를 받아 공유된 기기의 건강 데이터를 확인하고 매일 데이터 업데이트 알림을 받을 수 있는 사람입니다.</td></tr>
+      </table></div>
+
+      <h4>1단계 · 가족 구성원 초대</h4>
+      <ol class="g-steps">
+        <li><span class="g-step-dot">1</span><div class="g-step-body"><span>초대할 사람에게 XKare를 설치하고 계정을 등록하도록 안내합니다. 그 사람 앱의 <b>설정 → 계정</b>에 표시된 이메일 주소를 알려 달라고 요청하십시오.</span></div></li>
+        <li><span class="g-step-dot">2</span><div class="g-step-body"><span><b>내 기기</b>를 엽니다. 연결한 기기의 역할이 <b>소유자</b>로 표시됩니다.</span></div></li>
+        <li><span class="g-step-dot">3</span><div class="g-step-body"><span><b>이 기기 관리</b>를 눌러 <b>기기 접근 관리</b>를 엽니다.</span></div></li>
+        <li><span class="g-step-dot">4</span><div class="g-step-body"><span><b>멤버 초대</b>를 누르고 상대방 계정의 이메일 주소를 입력한 뒤, 주소를 다시 확인하고 <b>멤버 초대</b>를 눌러 초대를 보냅니다.</span></div></li>
+        <li><span class="g-step-dot">5</span><div class="g-step-body"><span>상대방이 수락하면 <b>기기 접근 관리</b>에 멤버로 표시되며, 일간 및 주간 보고서를 확인할 수 있습니다.</span></div></li>
+      </ol>
+      <div class="g-callout warn"><b>주의</b>초대를 수락한 사람은 이 기기의 건강 데이터를 볼 수 있게 됩니다. 이메일 주소를 정확히 확인한 뒤 초대하십시오.</div>
+
+      <h4>2단계 · 초대 수락</h4>
+      <p>초대받은 사람은 알림을 받은 후 본인의 XKare 앱에서 <b>내 기기</b> 페이지를 열어 초대를 수락합니다. 수락하면 그 기기가 가족 구성원 역할로 목록에 들어옵니다. 멤버는 언제든지 공유 기기에서 나갈 수 있습니다. 여러 기기의 가족 구성원인 경우 <b>내 기기</b>에서 기기를 전환할 수 있습니다.</p>
+
+      <h4>3단계 · 소유권 이전</h4>
+      <p>소유권을 이전하면 받는 사람이 기기 설정을 관리하고 멤버를 초대 및 관리할 수 있게 됩니다. 상대방이 수락하면 기존 소유자는 멤버가 됩니다. 소유자는 초대를 수락해 이미 멤버가 된 사람에게만 소유권을 넘길 수 있으므로, 이전하려면 멤버가 한 명 이상 있어야 합니다.</p>
+      <ol class="g-steps">
+        <li><span class="g-step-dot">1</span><div class="g-step-body"><span><b>기기 접근 관리</b>에서 <b>소유권 이전</b>을 눌러 승인된 멤버에게 소유권 이전 요청을 보냅니다.</span></div></li>
+        <li><span class="g-step-dot">2</span><div class="g-step-body"><span>멤버에게 요청이 전송됩니다. 수락 대기 중에는 현재 소유자가 <b>소유권 이전 취소</b>를 눌러 요청을 취소할 수 있습니다.</span></div></li>
+        <li><span class="g-step-dot">3</span><div class="g-step-body"><span>멤버가 수락하면 새 소유자가 되며, 이전 소유자는 멤버가 됩니다.</span></div></li>
+      </ol>
+
+      <div class="g-callout info"><b>시설에서 쓰시는 경우</b>여러 자리를 한 화면에서 관리하고 알림 임계값을 자리마다 다르게 두려면 Insights 대시보드를 쓰십시오. XKare는 한 사람의 요약을 가족과 나누는 데 초점이 맞춰져 있습니다. 자세한 내용은 <a href="admin-guide.html">관리자 설명서</a>를 참고하세요.</div>
+
+    </section>
+
+  </div>
+
+  <div class="g-footer">
+    <div class="g-footer-inner">
+      <div>
+        <b class="gc-heading">제론케어텍 | GeronCareTech</b>
+        <div style="font-size:13.5px; margin-top:4px;">젠다카디언(Xandar Kardian) 국내 공급 · Caring Geron, Connecting Generations!</div>
+      </div>
+      <div class="g-footer-links">
+        <a href="../index.html">홈으로</a>
+        <a href="../brochure.pdf" target="_blank" rel="noopener">제품 카탈로그</a>
+        <a href="../index.html#contact">상담 신청</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

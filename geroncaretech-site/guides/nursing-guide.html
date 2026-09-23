@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights 대시보드 간호인력 운영 안내서 | 제론케어텍</title>
+<meta name="description" content="Insights 대시보드 간호인력 운영 안내서. 알람 판단 절차, 설치 초기 판단법, POBC 읽는 법, 실제 사례 8건, 야간 운영과 조치·기록 절차를 안내합니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  :root {
+    --gc-primary: #1C3049;
+    --gc-secondary: #0E6E63;
+    --gc-ink: #241F1A;
+    --gc-ink-soft: #6C655C;
+    --gc-ink-faint: #968E82;
+    --gc-border: #E9E1D2;
+    --gc-border-strong: #DDD2BE;
+    --gc-cream: #FAF6ED;
+    --gc-white: #FEFCF9;
+    --gc-orange: #ED6C01;
+    --gc-tint-1: color-mix(in srgb, var(--gc-primary) 5%, white);
+    --gc-tint-2: color-mix(in srgb, var(--gc-secondary) 10%, white);
+  }
+  html { background: var(--gc-white); }
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    color: var(--gc-ink);
+    line-height: 1.7;
+    background: var(--gc-white);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gc-secondary); text-decoration: none; }
+  a:hover { filter: brightness(0.82); }
+  .gc-heading { font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.015em; }
+  .gc-container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  .g-topbar { position: sticky; top: 0; z-index: 50; background: rgba(254,252,249,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--gc-border); }
+  .g-topbar-inner { max-width: 860px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .g-logo { display: flex; align-items: center; gap: 8px; }
+  .g-logo-text { font-weight: 800; font-size: 22px; color: var(--gc-orange); }
+  .g-back { font-size: 14.5px; font-weight: 700; color: var(--gc-ink-soft); display: inline-flex; align-items: center; gap: 5px; }
+  .g-back:hover { color: var(--gc-secondary); }
+
+  /* hero */
+  .g-hero { padding: 48px 0 36px; border-bottom: 1px solid var(--gc-border); }
+  .g-eyebrow { font-size: 14px; font-weight: 700; color: var(--gc-secondary); letter-spacing: 0.04em; margin-bottom: 10px; }
+  .g-h1 { font-size: 32px; font-weight: 800; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .g-sub { font-size: 16.5px; color: var(--gc-ink-soft); margin: 0 0 20px; max-width: 640px; }
+  .g-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .g-badge { font-size: 13px; font-weight: 700; color: var(--gc-ink-soft); background: var(--gc-cream); border: 1px solid var(--gc-border); border-radius: 999px; padding: 6px 13px; }
+  .g-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .g-btn-primary { background: var(--gc-secondary); color: #fff; border: none; border-radius: 9px; padding: 12px 20px; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: filter .15s ease; }
+  .g-btn-primary:hover { filter: brightness(1.12); color:#fff; }
+  .g-btn-secondary { background: #fff; color: var(--gc-ink); border: 1.5px solid var(--gc-border-strong); border-radius: 9px; padding: 12px 20px; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+  .g-btn-secondary:hover { border-color: var(--gc-secondary); color: var(--gc-secondary); }
+
+  /* toc */
+  .g-toc { background: var(--gc-cream); border: 1px solid var(--gc-border); border-radius: 14px; padding: 20px 22px; margin: 32px 0 44px; }
+  .g-toc-title { font-size: 13px; font-weight: 800; color: var(--gc-ink-faint); letter-spacing: 0.06em; margin-bottom: 12px; }
+  .g-toc-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .g-toc-list a { color: var(--gc-ink); font-size: 15px; font-weight: 600; display: flex; gap: 8px; }
+  .g-toc-list a:hover { color: var(--gc-secondary); }
+  .g-toc-num { color: var(--gc-ink-faint); font-weight: 700; }
+
+  /* chapters */
+  .g-chapter { padding: 40px 0; border-bottom: 1px solid var(--gc-border); scroll-margin-top: 84px; }
+  .g-chapter:last-of-type { border-bottom: none; }
+  .g-chapter-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .g-chapter-num { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--gc-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+  .g-chapter-title { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .g-chapter p { font-size: 16px; color: var(--gc-ink-soft); margin: 0 0 14px; }
+  .g-chapter h4 { font-size: 16.5px; font-weight: 700; color: var(--gc-ink); margin: 22px 0 8px; }
+
+  /* step list */
+  .g-steps { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .g-steps li { display: flex; gap: 14px; }
+  .g-step-dot { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--gc-tint-2); color: var(--gc-secondary); font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .g-step-body b { display: block; font-size: 16px; font-weight: 700; color: var(--gc-ink); margin-bottom: 2px; }
+  .g-step-body span { font-size: 15px; color: var(--gc-ink-soft); }
+
+  /* callouts */
+  .g-callout { border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15px; line-height: 1.7; }
+  .g-callout b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 5px; }
+  .g-callout.info { background: var(--gc-tint-1); border-left: 4px solid var(--gc-primary); color: var(--gc-ink); }
+  .g-callout.info b { color: var(--gc-primary); }
+  .g-callout.tip { background: var(--gc-tint-2); border-left: 4px solid var(--gc-secondary); color: var(--gc-ink); }
+  .g-callout.tip b { color: var(--gc-secondary); }
+  .g-callout.warn { background: #FFF6EC; border-left: 4px solid var(--gc-orange); color: var(--gc-ink); }
+  .g-callout.warn b { color: var(--gc-orange); }
+
+  /* table */
+  .g-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14.5px; }
+  .g-table th { text-align: left; background: var(--gc-cream); color: var(--gc-ink-faint); font-weight: 700; font-size: 12.5px; letter-spacing: 0.03em; padding: 10px 12px; border-bottom: 1.5px solid var(--gc-border-strong); }
+  .g-table td { padding: 11px 12px; border-bottom: 1px solid var(--gc-border); color: var(--gc-ink-soft); vertical-align: top; }
+  .g-table td:first-child, .g-table th:first-child { color: var(--gc-ink); font-weight: 700; white-space: nowrap; }
+  .g-table-wrap { overflow-x: auto; }
+
+  /* case cards */
+  .g-case { border: 1.5px solid var(--gc-border-strong); border-radius: 14px; padding: 20px 22px; margin: 16px 0; }
+  .g-case-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .g-case-num { width: 26px; height: 26px; border-radius: 50%; background: var(--gc-ink); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .g-case-title { font-size: 17px; font-weight: 800; margin: 0; }
+  .g-case-tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px 36px; }
+  .g-case-tag { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--gc-cream); color: var(--gc-ink-soft); border: 1px solid var(--gc-border); }
+  .g-case-tag.warn { background: #FFF1E0; color: #B4550A; border-color: #F3D6AE; }
+  .g-case-body { margin-left: 36px; display: grid; gap: 8px; font-size: 14.5px; }
+  .g-case-body div b { color: var(--gc-ink); font-weight: 700; margin-right: 6px; }
+  .g-case-body div span { color: var(--gc-ink-soft); }
+
+  /* summary grid */
+  .g-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 16px 0; }
+  .g-summary-card { background: var(--gc-cream); border-radius: 14px; padding: 18px 20px; }
+  .g-summary-card h5 { font-size: 14.5px; font-weight: 800; margin: 0 0 10px; }
+  .g-summary-card ol, .g-summary-card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--gc-ink-soft); display: flex; flex-direction: column; gap: 6px; }
+
+  .g-footer { background: var(--gc-primary); color: rgba(255,255,255,0.8); padding: 44px 0; margin-top: 40px; }
+  .g-footer-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+  .g-footer b { color: #fff; font-size: 16px; }
+  .g-footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .g-footer-links a { color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 600; }
+  .g-footer-links a:hover { color: #fff; }
+
+  @media (max-width: 640px) {
+    .g-h1 { font-size: 26px; }
+    .g-toc-list { grid-template-columns: 1fr; }
+    .g-summary-grid { grid-template-columns: 1fr; }
+    .g-case-body { margin-left: 0; }
+    .g-case-tags { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="g-topbar">
+    <div class="g-topbar-inner">
+      <div class="g-logo">
+        <span class="g-logo-text gc-heading">제론케어텍</span>
+      </div>
+      <a class="g-back" href="../index.html">&larr; 홈으로</a>
+    </div>
+  </div>
+
+  <div class="gc-container">
+    <div class="g-hero">
+      <div class="g-eyebrow">GUIDE · 04 · 간호인력용</div>
+      <h1 class="g-h1 gc-heading">Insights 대시보드 · 간호인력 운영 안내서</h1>
+      <p class="g-sub">알람이 떴을 때 무엇을 보고 무엇을 하는지에 대한 문서입니다. 화면에 어떤 기능이 있는지가 아니라, 근무 중에 실제로 밟게 되는 순서를 담았습니다.</p>
+      <div class="g-badges"><span class="g-badge">요양시설 간호인력용</span><span class="g-badge">사례 8건 포함</span><span class="g-badge">KARDIAN HEALTH INSIGHTS v3.0.0</span></div>
+      <div class="g-actions">
+        <a href="../index.html#contact" class="g-btn-primary">문의하기</a>
+      </div>
+    </div>
+
+    <div class="g-toc">
+      <div class="g-toc-title">이 문서에서 바로 가기</div>
+      <ul class="g-toc-list">
+        <li><a href="#ch1"><span class="g-toc-num">01</span>이 문서를 쓰는 법</a></li>
+        <li><a href="#ch2"><span class="g-toc-num">02</span>알람 읽는 법</a></li>
+        <li><a href="#ch3"><span class="g-toc-num">03</span>POBC 알람 판단 절차</a></li>
+        <li><a href="#ch4"><span class="g-toc-num">04</span>이력 데이터에서 확인하는 것</a></li>
+        <li><a href="#ch5"><span class="g-toc-num">05</span>사례 8건</a></li>
+        <li><a href="#ch6"><span class="g-toc-num">06</span>야간 근무</a></li>
+        <li><a href="#ch7"><span class="g-toc-num">07</span>조치와 기록</a></li>
+        <li><a href="#ch8"><span class="g-toc-num">08</span>값이 흔들려 보일 때</a></li>
+        <li><a href="#ch9"><span class="g-toc-num">09</span>한 장 요약</a></li>
+      </ul>
+    </div>
+
+    <section class="g-chapter" id="ch1">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">01</div>
+        <h2 class="g-chapter-title gc-heading">이 문서를 쓰는 법</h2>
+      </div>
+
+      <div class="g-callout warn"><b>진단 목적의 기기가 아닙니다</b>이 대시보드는 질병을 진단하거나 처방하지 않습니다. 알람은 "이 사람의 평소와 다른 값이 관측되었다"는 사실을 알려 줄 뿐입니다. 그것이 무엇을 뜻하는지에 대한 판단과 조치는 언제나 사람이 합니다. 이 문서의 모든 절차는 그 전제 위에 있습니다.</div>
+      <h4>이 문서가 다루는 것 · 다루지 않는 것</h4>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>다루는 것</th><th>다루지 않는 것</th></tr>
+        <tr><td>알람을 읽고, 이력 데이터로 확인하고, 조치하고, 기록하는 절차</td><td>시설 개설, 센서 배정, 사용자 계정 관리. 이 작업은 관리자 설명서를 보십시오.</td></tr>
+      </table></div>
+      <h4>근무를 시작할 때</h4>
+      <ol class="g-steps">
+        <li><span class="g-step-dot">1</span><div class="g-step-body"><span>화면 맨 위 활성 알림 띠를 봅니다. 몇 명에게 몇 건이 올라와 있는지 확인합니다.</span></div></li>
+        <li><span class="g-step-dot">2</span><div class="g-step-body"><span>오프라인 인원 수를 확인합니다. 갑자기 늘었다면 전원이나 네트워크 문제일 수 있습니다.</span></div></li>
+        <li><span class="g-step-dot">3</span><div class="g-step-body"><span>알람이 있는 입주자부터 3장의 판단 절차를 밟습니다.</span></div></li>
+      </ol>
+      <h4>주간과 야간의 차이</h4>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th></th><th>주로 보는 알람</th><th>읽어내는 순서</th></tr>
+        <tr><td>주간</td><td>일일 알람 (특히 POBC)</td><td>알람 확인 → 데이터 열람 → 조치</td></tr>
+        <tr><td>야간</td><td>실시간 알람</td><td>알람 설정과 함께 → 데이터 확인 → 조치</td></tr>
+      </table></div>
+      <p>일일 알람은 하루가 끝나고 집계된 값으로 발생하므로 아침에 한꺼번에 올라옵니다. 실시간 알람은 지금 들어오는 값으로 발생하므로 밤새 수시로 올라옵니다. 야간 운영은 6장에서 따로 다룹니다.</p>
+
+    </section>
+    <section class="g-chapter" id="ch2">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">02</div>
+        <h2 class="g-chapter-title gc-heading">알람 읽는 법</h2>
+      </div>
+
+      <p>알람 한 줄에는 네 가지가 들어 있습니다. 이 네 가지를 순서대로 읽는 습관을 들이십시오.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>읽는 것</th><th>표시 예시</th><th>왜 필요한가</th></tr>
+        <tr><td>종류</td><td>일일 / 실시간</td><td>일일이면 어제 하루의 집계, 실시간이면 지금 들어온 값입니다.</td></tr>
+        <tr><td>항목</td><td>POBC 심박</td><td>호흡인지 심박인지, POBC인지 절대 수치인지 구별합니다.</td></tr>
+        <tr><td>도달값</td><td>90</td><td>부호와 크기를 함께 봅니다. 플러스는 높은 쪽, 마이너스는 낮은 쪽입니다.</td></tr>
+        <tr><td>임계값과 시각</td><td>(임계값: 80)</td><td>얼마나 넘었는지, 언제 발생했는지 확인합니다.</td></tr>
+      </table></div>
+      <div class="g-callout tip"><b>임계값 근처의 값</b>주황 배지가 붙지 않았더라도 임계값 언저리의 값은 이미 드문 값입니다. 사례 1에서 호흡 POBC는 80이었고 배지가 없었지만, 그날 실제로 호흡도 함께 올라가 있었고 그것이 판단에 도움이 되었습니다. 알람이 뜬 항목만 보지 말고 옆 칸의 값도 함께 보십시오.</div>
+      <h4>카드에서 알아보기</h4>
+      <p>알람이 있는 입주자의 카드는 테두리 전체가 주황색으로 바뀌고, 임계값을 벗어난 지표 칸에만 주황색 광채가 돕니다. 목록을 훑는 것만으로 어느 자리에 무슨 문제가 있는지 알 수 있습니다.</p>
+
+    </section>
+    <section class="g-chapter" id="ch3">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">03</div>
+        <h2 class="g-chapter-title gc-heading">POBC 알람 판단 절차</h2>
+      </div>
+
+      <p>POBC 알람이 떴다는 것은, 그 사람의 과거 데이터에 비추어 지금까지 보이지 않던 높은 값이나 낮은 값이 관측되었다는 뜻입니다. 그 이상도 이하도 아닙니다. 무슨 일이 있었는지는 이제부터 확인해야 합니다.</p>
+      <div class="g-callout warn"><b>설치 후 첫 일주일은 다르게 보십시오</b>POBC는 그 사람의 과거 데이터와 비교해 판단합니다. 그런데 센서를 새로 설치했거나 입주자를 새로 등록한 직후에는 비교할 과거가 아직 충분하지 않습니다. 개인 기준선이 만들어지는 중이므로, 첫 일주일 동안은 알람이 평소보다 자주 발생할 수 있습니다.<br><br>그리고 이 기간에는 알람이 잦아지기만 하는 것이 아니라 정확도도 떨어집니다. 비교할 표본이 적어 계산이 불안정하므로, 실제로는 변화가 없는데 뜨기도 하고 반대로 살펴야 할 변화를 놓치기도 합니다. 첫 일주일의 값은 참고 신호로만 보고, 판단은 직접 보고 들은 것으로 하십시오.<br><br>이 기간의 알람도 평소대로 확인하십시오. 다만 며칠 연속으로 떴다는 사실 자체를 사례 3이나 4처럼 해석하지는 마십시오. 알람을 받으면 그 입주자가 등록된 지 얼마나 되었는지를 먼저 확인하는 습관을 들이시면 좋습니다. 일주일이 지나면 기준선이 자리를 잡으면서 알람 수가 줄어듭니다.</div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">1</div><h3 class="g-case-title">무엇이 떴는지 확인합니다</h3></div>
+        <div class="g-case-body"><div><span>호흡인지 심박인지, 부호가 플러스인지 마이너스인지, 값이 80대인지 95 이상인지 봅니다. 100은 척도의 상한입니다. 보는 곳: 활성 알림 띠</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">2</div><h3 class="g-case-title">단발인지 연속인지 카드에서 봅니다</h3></div>
+        <div class="g-case-body"><div><span>카드의 추세 데이터에는 최근 7일의 일일 POBC가 두 선으로 그려져 있고, 알람이 발생한 날에는 붉은 점이 찍힙니다. 붉은 점이 오늘 하나뿐이면 단발이고, 여러 개가 연달아 있으면 연속 알람입니다. 붉은 점이 아직 없더라도 선이 한 방향으로 계속 움직이고 있으면 임계값에 닿기 전 단계일 수 있습니다. 보는 곳: 입주자 카드의 추세 데이터</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">3</div><h3 class="g-case-title">신뢰도를 확인합니다</h3></div>
+        <div class="g-case-body"><div><span>카드 아래쪽의 "N개의 호흡 및 M개의 심박 측정값 기준" 문구를 봅니다. 샘플 수가 평소보다 크게 적다면 그날 값 자체가 흔들렸을 수 있습니다. 자리를 오래 비웠거나 센서가 중간에 끊겼을 때 그렇습니다. 두 숫자를 서로 비교하는 것도 중요합니다. 호흡에 비해 심박 샘플만 유난히 적다면 설치 문제이거나 심장 쪽 요인일 수 있습니다. 사례 7을 보십시오. 보는 곳: 카드의 측정값 기준 문구</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">4</div><h3 class="g-case-title">며칠 흐름을 봅니다</h3></div>
+        <div class="g-case-body"><div><span>카드의 막대그래프 아이콘으로 이력 데이터를 열고 일일 지표 탭을 봅니다. 차트 위 두 줄에도 날짜별 POBC가 나열되어 있습니다. 이 줄만 훑어도 언제부터 달라졌는지 보입니다. 필요하면 기간을 2주까지 넓히십시오. 보는 곳: 이력 데이터 · 일일 지표 탭</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">5</div><h3 class="g-case-title">그날 언제였는지 봅니다</h3></div>
+        <div class="g-case-body"><div><span>실시간(5분) 탭으로 옮겨 그날 구간을 봅니다. 배경색이 재실 상태입니다. 값이 튄 시간대에 사람이 실제로 있었는지, 아니면 비어 있거나 연결이 끊긴 구간이었는지 함께 확인하십시오. 보는 곳: 이력 데이터 · 실시간(5분) 탭</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">6</div><h3 class="g-case-title">조치하고 기록합니다</h3></div>
+        <div class="g-case-body"><div><span>7장의 절차를 따릅니다. 확인한 내용과 조치를 알림 이력에 메모로 남기면, 다음 근무자가 같은 알람을 처음부터 다시 조사하지 않아도 됩니다. 보는 곳: 알림 이력의 메모 추가</span></div></div>
+      </div>
+      <div class="g-callout warn"><b>여러 날 연속되는 알람은 다르게 다루십시오</b>하루짜리 알람은 "어제 무슨 일이 있었는가"를 묻습니다. 이틀 이상 이어지는 알람은 "이 사람의 상태 자체가 이전과 달라졌는가"를 묻습니다. 성격이 다른 질문이므로 다르게 다루어야 합니다. 알람이 이틀 이상 이어지면 개별 알람으로 하나씩 처리하지 말고 하나의 사안으로 묶으십시오. 날짜별 값을 나란히 적어 두고, 값이 계속 커지는지 정점을 찍고 내려오는지를 지켜보십시오. 5장의 사례 3과 4가 계속 커진 경우이고, 사례 5가 정점을 찍고 내려온 경우입니다.</div>
+
+    </section>
+    <section class="g-chapter" id="ch4">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">04</div>
+        <h2 class="g-chapter-title gc-heading">이력 데이터에서 확인하는 것</h2>
+      </div>
+
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>탭</th><th>언제 쓰는가</th><th>무엇이 보이는가</th></tr>
+        <tr><td>일일 지표</td><td>며칠에 걸친 흐름을 볼 때</td><td>날짜별 POBC 값, 임계값을 벗어난 날의 주황 배지</td></tr>
+        <tr><td>실시간 (5분)</td><td>그날 인에서 언제였는지 볼 때</td><td>5분 간격의 임시 흐름, 배경색으로 표시된 재실 상태</td></tr>
+      </table></div>
+      <h4>흐름의 방향으로 읽는 법</h4>
+      <p>개별 값보다 방향이 더 많은 것을 말해 줍니다.</p>
+      <h4>우상향</h4>
+      <p>값이 며칠에 걸쳐 계속 올라가는 경우입니다. 위험도가 높았던 사례 대부분이 이 모양이었습니다. 알람이 아직 뜨지 않았더라도 방향이 잡혀 있으면 그 자체로 확인할 이유가 됩니다.</p>
+      <h4>우하향</h4>
+      <p>값이 계속 내려가는 경우입니다. 이것도 변화이므로 그냥 넘기지 마십시오. 다만 약을 새로 처방받았거나 치료를 시작한 뒤 상태가 나아지면서 나타나는 경우가 많았습니다. 최근 처방이나 치료 이력과 함께 보시면 해석이 갈립니다.</p>
+      <h4>호흡을 먼저 보십시오</h4>
+      <p>호흡과 심박 가운데 하나만 볼 시간이 있다면 호흡입니다. 지금까지 호흡 쪽이 더 의미 있는 신호를 준 경우가 많았습니다. 사례 7과 8처럼 심박 자체를 신뢰하기 어려운 경우도 자주 있습니다.</p>
+      <h4>다섯 가지 모양</h4>
+      <p>지금까지의 사례를 놓고 보면 다음과 같은 경향이 있었습니다.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>모양</th><th>언제 보이는가</th><th>지금까지의 경향</th><th>사례</th></tr>
+        <tr><td>하루 튐</td><td>하루 크게 튀고 다음 날 제자리</td><td>생활 사건인 경우가 많습니다. 원인만 확인하면 종결됩니다.</td><td>1</td></tr>
+        <tr><td>올랐다 내려옴</td><td>조금 올라 며칠 머물다 다시 내려옴</td><td>일시적인 컨디션 난조로 나타나는 경우가 많고 실제로 자주 발생합니다.</td><td>5</td></tr>
+        <tr><td>반대 방향</td><td>호흡과 심박이 서로 반대로 벌어짐</td><td>임계값을 넘지 않았더라도 들여다볼 이유가 됩니다.</td><td>2</td></tr>
+        <tr><td>우상향 · 단독</td><td>한 지표만 며칠 계속 올라감</td><td>두 지표가 함께 움직여야만 의미가 있는 것은 아닙니다.</td><td>3</td></tr>
+        <tr><td>우상향 · 시차</td><td>한 지표가 먼저 오르고 다른 지표가 뒤따름</td><td>두 번째 지표가 움직인 시점에는 이미 변화가 상당히 진행된 상태입니다.</td><td>4</td></tr>
+      </table></div>
+      <div class="g-callout tip"><b>실전 팁</b>차트 위쪽 범례의 항목을 누르면 그 계열을 켜고 끌 수 있습니다. 호흡만 따로 보고 싶을 때 심박을 꺼 두면 흐름이 훨씬 또렷하게 보입니다.</div>
+
+    </section>
+    <section class="g-chapter" id="ch5">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">05</div>
+        <h2 class="g-chapter-title gc-heading">사례 8건</h2>
+      </div>
+
+      <p>실제 데이터입니다. 앞의 다섯 건은 값을 읽는 사례이고, 뒤의 세 건은 데이터 자체를 의심해야 하는 사례입니다.</p>
+
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">1</div><h3 class="g-case-title">하루 튀었다가 돌아온 심박</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">일일 POBC 심박 90</span><span class="g-case-tag">하루</span><span class="g-case-tag">상황 파악으로 종결</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>심박 POBC가 -45, -11, -42, -45로 나흘 내리 음수였다가 하루 만에 90으로 튀었습니다. 다음 날은 11로 돌아왔습니다. 같은 날 호흡 POBC도 80까지 함께 올랐습니다.</span></div><div><b>판단</b><span>서서히 오르는 것이 아니라 하루에 큰 값이고, 밤새 그 상태가 유지되었습니다. 두 지표가 같은 방향으로 함께 움직였으므로 센서 문제보다는 실제 변화로 보였습니다.</span></div><div><b>실제</b><span>전날 음주가 과했던 것이 원인이었습니다.</span></div><div><b>조치</b><span>상황 파악. 다음 날 값이 제자리로 돌아온 것을 확인하고 종결했습니다.</span></div><div><b>배울 것</b><span>POBC 알람은 진단이 아니라 질문입니다. 원인만 생활 사건이고 다음 날 값이 돌아오면 기록으로 남기고 마무리하면 됩니다.</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">2</div><h3 class="g-case-title">임계값을 넘지 않았는데 이송된 경우</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">실시간 Z-호흡 높음 · Z-심박 낮음</span><span class="g-case-tag">하루</span><span class="g-case-tag warn">병원 이송 · 확인 미흡</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>앞선 사흘은 호흡과 심박 POBC가 모두 음수 구간에 나란히 있었습니다. 마지막 날 호흡이 41로 플러스로 넘어가고 심박은 -63으로 더 내려가면서 둘 사이가 벌어졌습니다.</span></div><div><b>판단</b><span>두 값 모두 ±80 안쪽이므로 일일 POBC 알람은 발생하지 않았습니다. 이것을 짚어낸 것은 실시간 Z 점수 항목입니다.</span></div><div><b>실제</b><span>병원으로 이송되었습니다.</span></div><div><b>필요했던 조치</b><span>알람을 확인 처리하는 데 그치지 않고 직접 방문해 상태를 확인했어야 하는 상황이었습니다.</span></div><div><b>배울 것</b><span>두 가지입니다. 첫째, POBC가 임계값을 넘지 않았더라도 지표들이 서로 다른 방향으로 벌어지면 들여다볼 이유가 됩니다. 둘째, 알람 확인은 알람을 화면에서 내리는 조작일 뿐 확인 자체가 아닙니다.</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">3</div><h3 class="g-case-title">닷새 연속 이어진 호흡 알람</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">일일 POBC 호흡 100·100·99·87·95</span><span class="g-case-tag">닷새 연속</span><span class="g-case-tag warn">응급 대처 및 임종 준비</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>호흡 POBC가 -48, -41, -19, 18, 20, 24, 60을 거쳐 100, 100, 99, 87, 95로 이어졌습니다. 심박 POBC는 같은 기간 내내 조용했습니다.</span></div><div><b>판단</b><span>알람이 뜨기 전 나흘 동안 이미 음수로 향하던 방향이 바뀌어 60까지 올라와 있었습니다. 알람은 호흡의 시작이 아니라 흐름이 임계값에 닿은 시점이었습니다. 100은 척도의 상한이며, 그 값이 며칠 이어졌습니다.</span></div><div><b>실제</b><span>응급 상황 대처와 임종 준비가 이루어졌습니다.</span></div><div><b>배울 것</b><span>한 지표만 움직여도 의미가 있습니다. 그리고 알람이 뜨기 전에도 흐름은 이미 화면에 있었습니다. 알람을 기다리지 말고 정기적으로 POBC 행을 훑으십시오.</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">4</div><h3 class="g-case-title">심박이 먼저, 호흡이 하루 늦게</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">일일 POBC 심박 99→호흡 100</span><span class="g-case-tag">이틀 연속</span><span class="g-case-tag warn">확인 후 병원 이송</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>심박 POBC가 -68, 0, -45, 37, 76을 거쳐 99에 닿았고, 호흡 POBC는 하루 늦게 63에서 100으로 올라옵니다. 마지막 이틀은 두 지표가 함께 알람입니다.</span></div><div><b>판단</b><span>심박이 76이었던 날은 알람이 뜨지 않았습니다. 임계값 아래에서도 올라오는 흐름은 보입니다. 한 지표가 먼저 움직이고 다른 지표가 뒤따르면, 두 번째 지표가 움직인 시점에는 이미 변화가 상당히 진행된 상태입니다.</span></div><div><b>실제와 조치</b><span>확인 후 병원으로 이송했습니다.</span></div><div><b>배울 것</b><span>사례 2와 나란히 놓고 보십시오. 두 사례 모두 병원 이송으로 끝났지만 확인 시점이 달랐습니다.</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">5</div><h3 class="g-case-title">올랐다가 며칠 뒤 내려온 경우</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">일일 POBC 심박 94→78→31</span><span class="g-case-tag">사흘에 걸침</span><span class="g-case-tag warn">일시적 컨디션 난조로 판단</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>심박 POBC가 22에서 94로 뛰어 알람이 발생했고, 이후 78, 31로 내려왔습니다. 호흡 POBC는 28, 42, 41로 함께 조금 올랐지만 임계값에는 닿지 않았습니다.</span></div><div><b>판단</b><span>우상향도 우하향도 아니고, 살짝 올랐다 유지되다가 다시 내려오는 모양입니다. 호흡이 따라 올라오지 않았다는 점이 사례 3, 4와 다릅니다.</span></div><div><b>실제</b><span>큰 의료적 사건보다는 일시적인 컨디션 난조로 보이는 패턴이며, 실제로 자주 발생합니다.</span></div><div><b>배울 것</b><span>이틀 연속이라고 해서 모두 사례 3, 4는 아닙니다. 값이 정점을 찍고 내려오는지 계속 올라가는지를 며칠 더 지켜보십시오. 자주 발생하는 모양이므로 이것을 알아보는 것만으로 불필요한 긴장을 줄일 수 있습니다.</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">6</div><h3 class="g-case-title">호흡이 한 값에 고정된 경우</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">센서 오작동</span><span class="g-case-tag">기계적 움직임 오인</span><span class="g-case-tag warn">거리 확인 후 현장 조치</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>호흡 값이 흔들림 없이 하나의 수치로 길게 이어집니다. 사람의 호흡은 언제나 조금씩 오르내리므로 이런 일직선은 나오지 않습니다.</span></div><div><b>원인</b><span>센서 근처에 기계적으로 규칙적인 움직임이 있으면 그것을 호흡으로 잡아낼 수 있습니다. 선풍기, 공기청정기, 커튼을 흔드는 송풍구 같은 것이 해당됩니다.</span></div><div><b>확인</b><span>차트에 함께 그려지는 거리 값을 보십시오. 센서로부터 그 거리에 해당하는 위치에 무엇이 있는지 현장에서 확인합니다.</span></div><div><b>조치</b><span>해당 위치의 장애물이나 기계를 옮기고, 필요하면 관리자에게 알려 센서 위치를 조정합니다.</span></div><div><b>배울 것</b><span>값이 지나치게 안정적인 것도 이상 신호입니다. 사람의 값은 흔들립니다. 흔들리지 않는다면 사람을 보고 있는 것이 아닐 수 있습니다.</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">7</div><h3 class="g-case-title">심박 샘플만 유난히 적은 경우</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">샘플 수 불균형</span><span class="g-case-tag">자주 발생</span><span class="g-case-tag warn">설치 확인 후 필요 시 보고</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>호흡 점은 촘촘하게 이어지는데 심박 점은 드문드문합니다. 심박 POBC 값이 아예 빈칸으로 나오는 날도 있습니다.</span></div><div><b>어디서 먼저 보이는가</b><span>카드의 측정값 기준 문구입니다. "2726개의 호흡 및 783개의 심박 측정값 기준"처럼 두 숫자의 차이가 평소보다 크게 벌어져 있으면 이 경우입니다.</span></div><div><b>원인 1 · 설치</b><span>센서의 위치나 각도가 제대로 맞지 않은 경우입니다. 호흡은 잡히지만 심박을 잡아낼 만큼 신호가 강하지 않습니다. 먼저 이쪽을 확인하십시오.</span></div><div><b>원인 2 · 생리적 요인</b><span>심장의 움직임이 미약하거나 불규칙하면 심박 샘플이 크게 줄어들 수 있습니다. 부정맥이나 심부전이 있는 경우가 여기에 해당합니다.</span></div><div><b>조치</b><span>설치 상태를 먼저 확인하십시오. 센서 위치와 각도에 문제가 없는데도 며칠 이상 같은 상태가 이어진다면 담당 의료진에게 알리십시오. 어느 쪽인지 판단하는 것은 이 화면이 아니라 사람의 몫입니다.</span></div><div><b>배울 것</b><span>샘플 수는 신뢰도 표시이면서 그 자체로 신호이기도 합니다. 값이 이상한 것만 보지 말고, 값이 적게 잡히는 것도 함께 보십시오.</span></div></div>
+      </div>
+      <div class="g-case">
+        <div class="g-case-head"><div class="g-case-num">8</div><h3 class="g-case-title">심박이 한 줄로 모이지 않고 흩어지는 경우</h3></div>
+        <div class="g-case-tags"><span class="g-case-tag">심박 신뢰도 저하</span><span class="g-case-tag">자주 발생</span><span class="g-case-tag warn">지속되면 호흡 위주로 판단</span></div>
+        <div class="g-case-body"><div><b>데이터</b><span>심박 점이 좁은 띠를 이루지 못하고 넓게 흩어져 있습니다. 사례 7과 달리 샘플 수가 적은 것이 아니라, 값이 모이지 않는 것입니다. 날짜별 심박 POBC도 -71, 47, 16, -37, -41, 45, 51처럼 방향 없이 크게 오르내립니다. 같은 기간 호흡 POBC는 훨씬 완만합니다.</span></div><div><b>원인 1 · 노이즈</b><span>센서 주변에 노이즈원이 있는 경우입니다. 관리자와 함께 센서 주변 환경을 확인하십시오.</span></div><div><b>원인 2 · 생리적 요인</b><span>심장의 규칙성이 실제로 떨어지는 경우입니다. 사례 7과 마찬가지로 부정맥이나 심부전이 있는 경우가 여기에 해당하며, 실제로 자주 나타납니다.</span></div><div><b>조치</b><span>이 패턴이 며칠 이상 지속되면 그 입주자의 심박 수치는 판단 근거로 쓰기 어렵습니다. 호흡 위주로 보시고, 심박 관련 알람 설정 조정이 필요한지는 관리자와 상의하십시오. 설치나 환경 문제가 아니라고 판단되면 담당 의료진에게 알리십시오.</span></div><div><b>배울 것</b><span>사례 7과 8은 모두 심박이 믿을 만한지에 관한 것입니다. 7번은 값이 적게 잡히는 경우이고, 8번은 값이 모이지 않는 경우입니다. 어느 쪽이든 그 사람에 대해서는 호흡을 우선해 보는 편이 낫습니다.</span></div></div>
+      </div>
+    </section>
+    <section class="g-chapter" id="ch6">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">06</div>
+        <h2 class="g-chapter-title gc-heading">야간 근무</h2>
+      </div>
+
+      <p>밤에는 일일 알람을 기다릴 수 없습니다. 일일 알람은 아침 집계 이후에야 올라오기 때문입니다. 그래서 야간에는 실시간 알람을 켜고 운영합니다.</p>
+      <h4>실시간 알람이 많은 이유</h4>
+      <p>실시간 알람은 일일 알람보다 많이 발생합니다. 당연한 일입니다. 하루치를 묶어 한 번 판단하는 것과, 값이 들어올 때마다 판단하는 것의 차이입니다. 다만 항목마다 성격이 달라서, 무엇을 켜느냐에 따라 알람의 양과 질이 크게 달라집니다.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>항목</th><th>성격</th><th>야간 권장</th></tr>
+        <tr><td>실시간 POBC 심박·호흡</td><td>지난 7일 대비 지난 24시간의 특이도를 슬라이딩 윈도우로 봅니다. 일일 POBC의 연속적인 버전이며 분포 기반이라 오탐이 많지 않습니다.</td><td>켜기 권장</td></tr>
+        <tr><td>공실 알림</td><td>자리를 비운 상태가 이어지면 알립니다. 야간 이탈을 잡아냅니다.</td><td>켜기 권장</td></tr>
+        <tr><td>심박·호흡 (절대 수치)</td><td>원시 센서 데이터 묶음에 있으며 평균을 거치지 않습니다. 순간의 흔들림이 그대로 알람이 됩니다.</td><td>필요할 때만</td></tr>
+        <tr><td>활력징후 묶음</td><td>30분 평균으로 판단하므로 순간 흔들림이 늘어납니다.</td><td>필요할 때만</td></tr>
+      </table></div>
+      <div class="g-callout tip"><b>알람이 많아지는 것을 두려워하지 마십시오</b>알람이 많더라도 그만큼의 케어가 필요한 상황이라면 당연히 켜고 쓰십시오. 설정을 줄게 두는 목적은 알람 수를 줄이는 것이 아니라, 확인할 가치가 있는 알람에 손이 가도록 하는 것입니다.</div>
+      <div class="g-callout warn"><b>임계값 변경은 관리자와 함께</b>주간과 야간에서 서로 다른 임계값을 둘 수 있습니다. 다만 임계값은 시설 전체 또는 특정 입주자 전체에 적용되므로, 근무 중에 임의로 바꾸지 말고 관리자의 정한 기준에 따라 변경하십시오. 설정 방법은 관리자 설명서 7장에 있습니다.</div>
+
+    </section>
+    <section class="g-chapter" id="ch7">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">07</div>
+        <h2 class="g-chapter-title gc-heading">조치와 기록</h2>
+      </div>
+
+      <p>아래는 XK가 권장하는 기본 절차입니다. 시설마다 인력과 규정이 다르므로, 이 절차를 그대로 쓰기보다 시설 상황에 맞게 변형해 쓰십시오. 변형하더라도 확인, 방문, 기록, 보고의 네 단계는 남겨 두시기를 권합니다.</p>
+      <ol class="g-steps">
+        <li><span class="g-step-dot">1</span><div class="g-step-body"><b>확인</b><span>3장의 절차로 카드와 이력 데이터를 봅니다. 여기서 원인이 분명해지는 경우가 많습니다.</span></div></li>
+        <li><span class="g-step-dot">2</span><div class="g-step-body"><b>방문</b><span>아래 표의 상황에 해당하면 직접 가서 상태를 확인합니다. 필요하면 활력징후를 직접 측정합니다.</span></div></li>
+        <li><span class="g-step-dot">3</span><div class="g-step-body"><b>기록</b><span>알림 이력의 메모 추가로 무엇을 확인했고 무엇을 했는지 남깁니다. 그다음 알림을 확인 처리합니다.</span></div></li>
+        <li><span class="g-step-dot">4</span><div class="g-step-body"><b>보고</b><span>아래 표의 상황에 해당하면 상급자나 담당 의료진에게 알립니다.</span></div></li>
+      </ol>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>상황</th><th>권장</th></tr>
+        <tr><td>알람이 이틀 이상 연속</td><td>방문 확인 후 보고</td></tr>
+        <tr><td>POBC가 95 이상</td><td>방문 확인 후 보고</td></tr>
+        <tr><td>호흡과 심박이 함께 알람</td><td>방문 확인 후 보고</td></tr>
+        <tr><td>두 지표가 서로 반대 방향으로 벌어짐</td><td>방문 확인</td></tr>
+        <tr><td>야간 공실 알림</td><td>즉시 방문 확인</td></tr>
+        <tr><td>하루만 튀었고 원인이 분명함</td><td>기록 후 종결, 다음 날 값 확인</td></tr>
+      </table></div>
+      <div class="g-callout info"><b>알람 확인에 대하여</b>알람 확인은 알람을 화면에서 내리는 조작입니다. 확인했다는 기록은 남지만, 무엇을 확인했는지는 남지 않습니다. 메모 없이 확인 처리만 하면 다음 근무자는 그 알림에 대해 아무것도 알 수 없습니다. <b>전체 초기화</b>는 아직 아무도 보지 않은 알람까지 함께 내리므로 교대 시작 시각에 습관적으로 누르지 마십시오.</div>
+      <div class="g-callout tip"><b>알람을 기다리지 마십시오</b>사례 3과 4에서 보듯 흐름은 알람보다 며칠 먼저 시작됩니다. 주 1회 정도, 알람이 없는 입주자도 이력 데이터의 일일 지표 탭에서 POBC 두 줄을 훑어보시기를 권합니다. 방향이 잡혀 있는 사람을 미리 알아 둘 수 있습니다.</div>
+
+    </section>
+    <section class="g-chapter" id="ch8">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">08</div>
+        <h2 class="g-chapter-title gc-heading">값이 흔들려 보일 때 확인할 것</h2>
+      </div>
+
+      <p>값이 이상해 보인다고 해서 곧바로 오작동으로 결론 내리지 마십시오. 아래 항목을 먼저 확인하면 대부분 설명이 됩니다.</p>
+      <div class="g-table-wrap"><table class="g-table">
+        <tr><th>확인할 것</th><th>어디서</th><th>무엇을 뜻하는가</th></tr>
+        <tr><td>측정값 개수</td><td>카드의 측정값 기준 문구</td><td>평소보다 크게 적으면 그날 값의 신뢰도가 낮습니다.</td></tr>
+        <tr><td>재실 상태</td><td>실시간(5분) 탭 배경색</td><td>값이 뜬 시간대가 비어 있었거나 연결 끊긴 구간이었는지 봅니다.</td></tr>
+        <tr><td>오프라인 구간</td><td>실시간(5분) 탭</td><td>중간에 끊긴 구간이 있으면 그날 집계가 짧은 시간만으로 계산되었을 수 있습니다.</td></tr>
+        <tr><td>방문객이나 청소</td><td>근무 기록, 방문 기록</td><td>감지 범위 안에 다른 사람이 있었다면 값이 달라질 수 있습니다.</td></tr>
+        <tr><td>침대나 센서 위치 변경</td><td>실시간 구역의 거리 값</td><td>거리가 평소와 다르면 배치가 바뀌었을 수 있습니다. 관리자에게 알리십시오.</td></tr>
+        <tr><td>심박이 흩어져 모이지 않음</td><td>이력 데이터의 심박 점 배열</td><td>주변 노이즈원이거나 심장의 규칙성이 떨어지는 경우입니다. 지속되면 그 입주자는 호흡 위주로 판단하십시오. 사례 8을 보십시오.</td></tr>
+        <tr><td>등록한 지 얼마 안 된 입주자</td><td>위치 등록일, 카드의 추세 데이터 길이</td><td>첫 일주일은 개인 기준선이 형성되는 중이라 알람이 잦고 정확도도 낮습니다. 3장의 안내를 보십시오.</td></tr>
+        <tr><td>심박 샘플만 유난히 적음</td><td>카드의 측정값 기준 문구</td><td>센서 설치 상태를 먼저 확인하고, 문제가 없는데도 이어지면 담당 의료진에게 알리십시오. 심장의 움직임이 약하거나 불규칙할 때도 나타납니다. 사례 7을 보십시오.</td></tr>
+        <tr><td>호흡이 한 값에 고정</td><td>이력 데이터의 호흡 점 배열</td><td>센서 오작동입니다. 근처의 기계적 움직임을 호흡으로 잡은 것이므로, 함께 그려진 거리 값을 보고 그 위치를 현장에서 확인하십시오. 사례 6을 보십시오.</td></tr>
+        <tr><td>설정 변경 이력</td><td>알림 이력</td><td>임계값이 최근에 바뀌었다면 알람이 늘거나 준 이유가 그것일 수 있습니다.</td></tr>
+      </table></div>
+
+    </section>
+    <section class="g-chapter" id="ch9">
+      <div class="g-chapter-head">
+        <div class="g-chapter-num">09</div>
+        <h2 class="g-chapter-title gc-heading">한 장 요약</h2>
+      </div>
+
+      <p>인쇄해 두고 쓰실 수 있는 요약입니다.</p>
+      <div class="g-summary-grid">
+        <div class="g-summary-card">
+          <h5>알람이 뜨면</h5>
+          <ol>
+            <li>무엇이 떴는지 (항목·부호·값)</li>
+            <li>카드의 붉은 점 (단발인가 연속인가)</li>
+            <li>측정값 개수 (신뢰도)</li>
+            <li>이력 데이터 · 일일 지표 (며칠 흐름)</li>
+            <li>이력 데이터 · 실시간 (그날 언제)</li>
+            <li>조치하고 메모 남기기</li>
+          </ol>
+        </div>
+        <div class="g-summary-card">
+          <h5>바로 가서 확인할 상황</h5>
+          <ul>
+            <li>이틀 이상 연속 알람</li>
+            <li>POBC 95 이상</li>
+            <li>호흡과 심박이 함께 알람</li>
+            <li>두 지표가 반대로 벌어짐</li>
+            <li>야간 공실 알림</li>
+          </ul>
+        </div>
+        <div class="g-summary-card">
+          <h5>기억할 세 가지</h5>
+          <ul>
+            <li>값의 크기보다 지속과 방향</li>
+            <li>둘 중 하나만 본다면 호흡</li>
+            <li>알람 확인은 확인이 아님 — 메모를 남기십시오</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="g-footer">
+    <div class="g-footer-inner">
+      <div>
+        <b class="gc-heading">제론케어텍 | GeronCareTech</b>
+        <div style="font-size:13.5px; margin-top:4px;">젠다카디언(Xandar Kardian) 국내 공급 · Caring Geron, Connecting Generations!</div>
+      </div>
+      <div class="g-footer-links">
+        <a href="../index.html">홈으로</a>
+        <a href="../brochure.pdf" target="_blank" rel="noopener">제품 카탈로그</a>
+        <a href="../index.html#contact">상담 신청</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
